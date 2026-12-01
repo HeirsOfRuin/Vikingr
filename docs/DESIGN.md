@@ -965,3 +965,13 @@ Economy: `docs/ECONOMY.md`.
 | 2026-10-11 | Phase 1 built. Duel cycle rebalanced so each move beats two and loses to two. Bangor's defenders cut from 32 to 28. Map grid 16°W–34°E, 45°–66.5°N; the far reaches come later. |
 | 2026-10-11 | Start year 830 at age 16 confirmed. Slavery included as a player choice with consequences, confirmed. Tone set: brutal, realistic, gory, with humour, glory, brotherhood, love and comedy (*Vikings*, *The Last Kingdom*, the sagas). Content lines, nicknames, flyting and boasts added (§1a). |
 | 2026-10-11 | HTML/PWA; a sea map you travel freely, with the story through scenes; one long life; deeper than two phases a year; combat central, in three layers; mythology present and ambiguous; real 9th-century history; 3 backgrounds; full single-combat layer. Stack and process from Knight of Adalia; combat code-path rule from Free Company. |
+
+## Rejected (do not re-propose)
+
+Ideas Josh turned down, newest first. Read before suggesting anything. Begun
+2026-12-01 from the decisions log above; the words are quoted from its rows.
+
+| Date | Rejected | Josh | Instead |
+|---|---|---|---|
+| 2026-11-15 | Boyhood scenes shared by every way of being raised, the background changing only numbers | "Each should have their own background specific scenes, not generic for each (like a tradesman son having the Irish grandmother)." | Each way of being raised has its own boyhood |
+| 2026-11-08 | A quick rise to big and rich | "I feel like it is too easy to become big and rich. Look how much in less than 10 years." | A raid takes what its men can reach, and two more brakes (the log's row of that date) |
