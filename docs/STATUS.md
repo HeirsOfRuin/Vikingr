@@ -11,22 +11,19 @@ life, the rating ask and the save exporter (2026-11-21). An Android build of
 the full game is made by GitHub (2026-11-20).
 
 ## Waiting on the author
-- What comes next is not recorded. `docs/FRAME-NEXT.md` (diplomacy, family,
-  great fleets, eras, new ports) was framed on 2026-10-21; much of it has
-  since been built (the 843 and 865 eras, lineage, the Mediterranean). Ask
-  which parts remain wanted before building any of it.
+- Nothing. Josh, 2026-12-01: "They are being played online and may be updated
+  in the future." No feature work is planned; a change comes from Josh, and
+  every change protects players' saves (the fixtures below).
 
 ## Open
-- **No fixture from the shipped build.** The save tests round-trip the current
-  version only (`tests/engine/engine.test.ts`, `kit.test.ts`). Players hold
-  1.0 saves; write a fixture from the 1.0 build (a save, and a save code) and a
-  test that it loads and plays on, before the next save-touching change.
 - `npm run check` fails on a fresh clone (typecheck: no `src/content/bundle.json`)
   until `npm run content` has run; the check does not build its own input.
-- `docs/DESIGN.md` is 132 KB (74 KB the decisions log). Splitting the log's
-  older rows into `docs/archive/` would cut what a session reads.
 
 ## Recently done (newest first)
+- 2026-12-01: save fixtures from the two shipped builds (1.0 at ca4b12e, the
+  current build, 6d850e2 of 2026-11-21), six lives each, and a test that loads each and
+  plays a year on. DESIGN 132 KB -> 61 KB: decisions before 1.0 and the
+  October phase notes moved verbatim to `docs/archive/`.
 - 2026-12-01: this file, CLAUDE.md, a Rejected table in DESIGN.
 - 2026-11-21: the demo merged from another session; the rating ask ends it;
   the public site is the demo. Store copy: 646 scenes, nine boyhoods.

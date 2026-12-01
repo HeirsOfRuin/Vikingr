@@ -9,8 +9,10 @@ map. Players have saves: treat every change as a change to a live game.
 ## Read first, every session
 1. `docs/STATUS.md`: where the game is, what waits on the author, what is open.
 2. `docs/DESIGN.md` sections 0 to 1a (decisions, pillars, tone and content
-   lines) and the newest rows of its decisions log. The file is 132 KB, 74 KB
-   of it the log: read the rest by section when the work touches it, not whole.
+   lines), its decisions log since 1.0 and its Rejected table. The rest of the
+   design (61 KB in all) by section when the work touches it. Decisions before
+   1.0 are in `docs/archive/DESIGN-decisions-to-1.0.md`: they still hold, so
+   search there before changing a system.
 3. `content/style-guide.md` before writing or editing any player-facing text.
 4. The `docs/FRAME-*.md` for the system the work touches.
 
@@ -33,9 +35,15 @@ map. Players have saves: treat every change as a change to a live game.
   through itch.io.
 - **Saves are contracts.** `src/engine/save.ts`: format `vikingr-save`,
   `SAVE_VERSION` with a migration chain; `fromSave` repairs saves after content
-  changes (a removed scene is skipped with a warning). Before the version rises,
-  write a fixture from the version that shipped, and every fixture must load and
-  play on. Never rename the format or the storage key.
+  changes (a removed scene is skipped with a warning). `tests/fixtures/saves/`
+  holds saves and save codes written by the builds that shipped (1.0 at
+  `ca4b12e`, the current build of 2026-11-21 at `6d850e2`);
+  `tests/engine/save-fixtures.test.ts` loads each and plays a year on. A
+  round trip of today's save cannot catch new code reading a field an old save
+  never wrote: these do (proved 2026-12-01). Never edit a fixture to pass; fix
+  `fromSave`. Before each release that changes the state, run
+  `tools/make-save-fixture.ts` in a worktree of the build being replaced, and
+  commit what it writes. Never rename the format or the storage key.
 - **Content lines** (DESIGN §1a): sexual violence is acknowledged in implication
   and aftermath, never depicted, never a player action. Killing children is
   never shown or offered. Slavery is a player choice, never required, never
