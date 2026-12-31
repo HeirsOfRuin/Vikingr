@@ -31,7 +31,7 @@ for (const f of ['alegreya', 'alegreya-sans', 'alegreya-sc', 'noto-sans-runic'])
 // the bundle must not carry the playtest jumps or the debug dump
 const js = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(dist, 'assets', f), 'utf8')).join('\n');
 for (const s of ['Play from a chapter', 'Playtest chapter: not saved']) if (js.includes(s)) throw new Error(`make-itch: the release bundle still has "${s}"`);
-const isDemo = js.includes('The free demo: the first two years');
+const isDemo = js.includes('The free demo: the first years of each start');
 if (demo !== isDemo) throw new Error(demo ? 'make-itch --demo: dist/ is not the demo build (npm run build:itch:demo)' : 'make-itch: dist/ is the demo build, not the full game');
 
 mkdirSync(out, { recursive: true });

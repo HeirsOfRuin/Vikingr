@@ -45,12 +45,14 @@ export function remembered(state: GameState, content: ContentBundle): string[] {
   return Object.entries(content.flags).filter(([id, f]) => f.saga && state.flags[id]).map(([, f]) => deedLine(f.description));
 }
 
-/** What men would say of a man still living, at a stopping place (the end of the demo, spring 832): the same reckoning
+/** What men would say of a man still living, at a stopping place (the end of the demo: spring 832, 844 or 866): the same reckoning
  *  as his epitaph, without the grave. */
 export function reckoning(state: GameState, content: ContentBundle): string[] {
   const lines: string[] = [];
   const age = ageOn(state.day, state.hero.born);
-  const summers = Math.max(0, Math.min(dateOf(state.day).year - 830, age - 15));
+  // counted from the start he began in: from 830 a later start's first summer read as two (the demo's 843 and 865 ends)
+  const start = state.flags.era865 ? 865 : state.flags.era843 ? 843 : 830;
+  const summers = Math.max(0, Math.min(dateOf(state.day).year - start, age - 15));
   lines.push(`${state.hero.nickname ? `${state.hero.name}, called ${state.hero.nickname},` : state.hero.name} is ${age} winters old, and has gone viking ${summers === 1 ? 'one summer' : `${summers} summers`}.`);
   const best = state.deeds.filter((x) => x.told !== null || x.verse).sort((a, b) => b.weight - a.weight || a.n - b.n).slice(0, 3);
   lines.push(best.length ? `What men say of him: ${best.map((x) => deedLine(x.text)).join('. ')}.` : 'Nobody tells anything of him yet, at any fire.');

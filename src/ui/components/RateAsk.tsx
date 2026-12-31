@@ -7,7 +7,7 @@ const LINES = {
   'first-stop': 'If you are enjoying Vikingr, a rating on itch.io helps other people find it.',
   end: 'If this life stayed with you, a rating on itch.io helps other people find Vikingr.',
   // the end of the free demo (DemoEnd.tsx), where there is no "Not now": it is the last page (Josh, 2026-11-21)
-  'demo-end': 'If these two years were worth your time, a rating on itch.io helps other people find Vikingr.',
+  'demo-end': 'If the demo was worth your time, a rating on itch.io helps other people find Vikingr.',
 } as const;
 
 export function RateAsk({ at, onClose }: { at: keyof typeof LINES; onClose?: () => void }) {

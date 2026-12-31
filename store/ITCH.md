@@ -8,16 +8,33 @@ copy is `store/description.html`; the files in the order to upload them are in t
 
 | File | What it is | Built by |
 |---|---|---|
-| `release/vikingr-1.0.0-demo-itch.zip` | The free demo, played on the page: the 830 start only, ends 1 March 832 with a save code | `npm run build:itch:demo` |
+| `release/vikingr-1.0.0-demo-itch.zip` | The free demo, played on the page: all three starts, each to its stopping spring, with a save code | `npm run build:itch:demo` |
+| `release/vikingr-1.0.0-demo-download.zip` | The free demo as a download for Windows, macOS and Linux: the same demo in one offline HTML file | `npm run build:single:demo` |
+| `vikingr-demo.apk` | The free demo for Android. The full app installs over it and keeps the life | GitHub Actions, `android.yml`, with **demo** ticked |
 | `release/vikingr-1.0.0-download.zip` | The full game for Windows, macOS and Linux: one HTML file that plays offline, with the fonts' licences | `npm run build:single` |
 | `vikingr.apk` | The full game for Android, signed with the HeirsOfRuin key | GitHub Actions, `android.yml` (`docs/ANDROID.md`) |
 | `release/vikingr-1.0.0-itch.zip` | The full game as a browser zip: only needed for Plan B below | `npm run build:itch` |
 
-The demo is the full game with two limits (`src/ui/demo.ts`): only Horik's days (830) can be begun, the later eras
-are shown as the full game's, and on 1 March 832, as the spring muster opens, play stops on an end screen that
-gives the save code and links to this page. The full game loads that code and goes on. Proved 2026-11-20 on three
-bot lives (raider, reckless, homebody) played to February 832: each reached the end screen in the demo, the end
-screen held after a reload, and each code loaded into the full game, which played one of them on to 836.
+The demo is the full game with one limit (`src/ui/demo.ts`): each start stops on 1 March, as the spring muster
+opens, on an end screen that gives the save code and links to this page. The full game loads that code and goes on.
+
+| Start | Demo stops | Summers played |
+|---|---|---|
+| Horik's days, 830 | 1 March 832 | two (the length chosen 2026-11-20) |
+| Ragnarr's days, 843 | 1 March 844 | one |
+| The Great Army, 865 | 1 March 866 | one |
+
+The later starts were opened in the demo on 2026-12-31 (Josh: "the first year or 2 of the other start dates"), at one
+summer each: a second would give away each start's own payoff (the first ship of your own in 844, York in 866).
+Until then the demo was 830 only. Proved 2026-11-20 on three bot lives in 830 (raider, reckless, homebody): each
+reached the end screen, the screen held after a reload, and each code loaded into the full game, which played one on
+to 836. Proved again 2026-12-31 for all three starts (`tests/engine/demo.test.ts`): bot lives stop on their start's
+day, the end screen counts the summers from that start, and the code loads with the same day and flags.
+
+The same demo is in three places: on the page, as a download, and as an Android app. One length everywhere, so the
+page never has to explain which demo is which. The demo app uses the full app's id, and every full APK is numbered
+above every demo APK (`android.yml`), so buying the game and installing the full APK over the demo keeps the life on
+the phone. A demo APK cannot install over the full game.
 
 ## Pricing
 
@@ -31,6 +48,10 @@ screen held after a reload, and each code loaded into the full game, which playe
 
 1. **Upload 1:** `vikingr-1.0.0-demo-itch.zip`. Tick **"This file will be played in the browser"**, and tick
    **"This file is a demo"** if the upload form offers it.
+   - **Demo downloads (optional, after 1 to 3 work):** `vikingr-1.0.0-demo-download.zip` (Windows, macOS, Linux,
+     display name "Vikingr demo (opens in any browser)") and `vikingr-demo.apk` (Android, "Vikingr demo (Android)"),
+     each with **"This file is a demo"** ticked. If the form does not offer that tick on a paid page, these go on the
+     Plan B demo page instead.
 2. **Upload 2:** the download zip. Platforms: Windows, macOS, Linux. Display name: "Vikingr (full game, opens in any browser)".
 3. **Upload 3:** the APK. Platform: Android only. Display name: "Vikingr (Android)".
 4. **Check it as a visitor before going public.** Save as a draft, open the page in a private window while logged
@@ -90,6 +111,8 @@ refused: 4 typefaces loaded from the file, a life loaded and played, no outside 
   another device, use the menu's **Save as text**, then **Load a saved life** on the title screen.
 - The download does not keep saves in Safari when opened from a file; Chrome, Edge and Firefox do.
 - The demo's browser game and the full download keep separate saves: the demo's end screen gives the code.
+- On Android the demo app and the full app are the same app: the full APK installs over the demo and the save stays.
+  Installing the demo APK over the full game is refused by the phone (a lower version number).
 
 ## Before going public
 

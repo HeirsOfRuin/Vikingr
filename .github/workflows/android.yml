@@ -10,6 +10,11 @@ name: Android app
 # signed-in GitHub user, so a build on every push would leave the paid game lying about (Josh, 2026-11-21).
 on:
   workflow_dispatch:
+    inputs:
+      demo:
+        description: 'Build the free demo app instead of the full game'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,7 +38,8 @@ jobs:
           java-version: '21'
       - run: npm ci
       # the app holds the single-file release build (dist-app/index.html): every asset inlined, no service worker
-      - run: npm run build:app
+      # the demo app is the demo's single-file build in the same app: the full app installs over it and the life goes on
+      - run: npm run ${{ inputs.demo && 'build:app:demo' || 'build:app' }}
       - run: npx cap sync android
       - name: Signing key
         env:
@@ -49,18 +55,20 @@ jobs:
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          # every full app's code is above every demo app's, so the full game always installs over the demo (and keeps its
+          # save), and a demo can never install over the full game
+          ANDROID_VERSION_CODE: ${{ inputs.demo && github.run_number || github.run_number + 100000 }}
         run: |
           chmod +x gradlew
           if [ -n "$ANDROID_KEYSTORE_FILE" ]; then
             ./gradlew --no-daemon assembleRelease
-            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/vikingr.apk"
+            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/vikingr${{ inputs.demo && '-demo' || '' }}.apk"
           else
             ./gradlew --no-daemon assembleDebug
-            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/vikingr-TEST.apk"
+            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/vikingr${{ inputs.demo && '-demo' || '' }}-TEST.apk"
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: vikingr-android
+          name: vikingr${{ inputs.demo && '-demo' || '' }}-android
           path: vikingr*.apk
           retention-days: 3

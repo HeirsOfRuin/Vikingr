@@ -20,6 +20,7 @@ import { Makeup } from './components/Makeup';
 import { SceneArt } from './scene/SceneArt';
 import { DemoEnd } from './components/DemoEnd';
 import { demoOver, FULL_GAME_URL } from './demo';
+import { copyText } from './copyText';
 import { RateAsk } from './components/RateAsk';
 
 type Tab = 'now' | 'map' | 'hero' | 'crew' | 'home' | 'saga';
@@ -98,7 +99,7 @@ function Title({ content, hasSave, start, onContinue, onNew, onPreview, onLoad }
         </div>
         {!storageWorks() && <p class="note">This browser is not keeping anything here: a life is lost when you close the page. Save it as text from the menu to keep it.</p>}
         <p class="note">This game is brutal in the way the 9th century was. Killing, slavery and death are part of it, never glorified.</p>
-        {__DEMO__ && <p class="note small sans">The free demo: the first two years, 830 and 831. <a href={FULL_GAME_URL} target="_blank" rel="noopener">The full game</a> goes on to 878, and takes your saved life with it.</p>}
+        {__DEMO__ && <p class="note small sans">The free demo: the first years of each start, Horik's days to the spring of 832, Ragnarr's days to 844, the Great Army to 866. <a href={FULL_GAME_URL} target="_blank" rel="noopener">The full game</a> goes on to 878, and takes your saved life with it.</p>}
         <p class="note small sans"><button class="linkbtn" onClick={() => setStep('about')}>About, credits and privacy</button> · version {__VERSION__}{__DEMO__ ? ' demo' : ''}</p>
       </div>
     );
@@ -149,9 +150,9 @@ function Title({ content, hasSave, start, onContinue, onNew, onPreview, onLoad }
       <p>You are sixteen. {era === 830 ? 'You grew up on the stories: ships that came home low in the water, old men at the hearth with one hand and an arm-ring.' : era === 843 ? 'You grew up on the news: Dorestad stripped, the ship-forts in Ireland, Rouen burned on the Seine.' : 'You grew up on the old men\'s stories of Paris, and the young men\'s talk of England.'} Who are you?</p>
       <h3>Your days</h3>
       <div class="bgs">
-        <button class={`choice bg${era === 830 ? ' on' : ''}`} onClick={() => setEra(830)}><span class="txt">Horik's days, 830<span class="hint">The first great raids. The written story from your boyhood: Orkney, Iona, Bangor, Dorestad.</span></span></button>
-        <button class={`choice bg${era === 843 ? ' on' : ''}`} disabled={__DEMO__} onClick={() => setEra(843)}><span class="txt">{__DEMO__ ? 'In the full game: ' : ''}Ragnarr's days, 843<span class="hint">The world has moved on: the Norse winter in Ireland and on the Loire. The Vestfold fleet for Nantes, Hastein on Noirmoutier, Paris in 845.</span></span></button>
-        <button class={`choice bg${era === 865 ? ' on' : ''}`} disabled={__DEMO__} onClick={() => setEra(865)}><span class="txt">{__DEMO__ ? 'In the full game: ' : ''}The Great Army, 865<span class="hint">The sons of Ragnarr gather an army, not a fleet, for England. East Anglia, York, Wessex; and in the end, land.</span></span></button>
+        <button class={`choice bg${era === 830 ? ' on' : ''}`} onClick={() => setEra(830)}><span class="txt">Horik's days, 830<span class="hint">{__DEMO__ ? 'In the demo: two summers, to the spring of 832. ' : ''}The first great raids. The written story from your boyhood: Orkney, Iona, Bangor, Dorestad.</span></span></button>
+        <button class={`choice bg${era === 843 ? ' on' : ''}`} onClick={() => setEra(843)}><span class="txt">Ragnarr's days, 843<span class="hint">{__DEMO__ ? 'In the demo: one summer, to the spring of 844. ' : ''}The world has moved on: the Norse winter in Ireland and on the Loire. The Vestfold fleet for Nantes, Hastein on Noirmoutier, Paris in 845.</span></span></button>
+        <button class={`choice bg${era === 865 ? ' on' : ''}`} onClick={() => setEra(865)}><span class="txt">The Great Army, 865<span class="hint">{__DEMO__ ? 'In the demo: one summer, to the spring of 866. ' : ''}The sons of Ragnarr gather an army, not a fleet, for England. East Anglia, York, Wessex; and in the end, land.</span></span></button>
       </div>
       <h3 style={{ marginTop: 18 }}>Name</h3>
       <input type="text" id="new-name" value={name} maxLength={20} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
@@ -182,8 +183,8 @@ function Menu({ content, state, onClose, onLoad, onQuit, onHelp, onAbout }: { co
         <p class="muted small sans">{storageWorks() ? 'The game saves itself after every choice, in this browser on this device.' : 'This browser is not keeping anything here: when you close the page, this life is gone. Save it as text to keep it.'}</p>
         <div class="choices">
           {/* the short code, in CJK characters (tools/kit/savecode.js); the plain one where only plain letters will do */}
-          <button class="choice" onClick={async () => { const c = await encodeSaveCode(toSave(state, content)); setCode(c); try { await navigator.clipboard.writeText(c); setMsg(`Copied: ${c.length} characters. It looks like Chinese; it is your saga, packed tight. Keep it somewhere safe.`); } catch { setMsg('Copy the text below.'); } }}><span class="txt">Save as text</span></button>
-          <button class="choice" onClick={async () => { const c = await encodeSaveCode(toSave(state, content), { plain: true }); setCode(c); try { await navigator.clipboard.writeText(c); setMsg(`Copied: ${c.length} characters, in plain letters, for places that will not take the short code.`); } catch { setMsg('Copy the text below.'); } }}><span class="txt">Save as plain letters (longer)</span></button>
+          <button class="choice" onClick={async () => { const c = await encodeSaveCode(toSave(state, content)); setCode(c); setMsg(await copyText(c, document.getElementById('save-code') as HTMLTextAreaElement | null) === 'copied' ? `Copied: ${c.length} characters. It looks like Chinese; it is your saga, packed tight. Keep it somewhere safe.` : 'This page is not allowed to copy. The text below is selected: copy it by hand.'); }}><span class="txt">Save as text</span></button>
+          <button class="choice" onClick={async () => { const c = await encodeSaveCode(toSave(state, content), { plain: true }); setCode(c); setMsg(await copyText(c, document.getElementById('save-code') as HTMLTextAreaElement | null) === 'copied' ? `Copied: ${c.length} characters, in plain letters, for places that will not take the short code.` : 'This page is not allowed to copy. The text below is selected: copy it by hand.'); }}><span class="txt">Save as plain letters (longer)</span></button>
           <button class="choice" onClick={async () => {
             try { const s = fromSave(await decodeSaveCode(code), content); onLoad(s.state); setMsg(s.warnings.join(' ') || 'Loaded.'); }
             catch (e) { setMsg((e as Error).message); }
@@ -279,7 +280,7 @@ export function App({ content, map }: { content: ContentBundle; map: MapData }) 
       setError((e as Error).message);
     }
   };
-  if (demoOver(state.day) && !state.death && !preview) {
+  if (demoOver(state) && !state.death && !preview) {
     return <div class="app"><DemoEnd content={content} state={state} onTitle={() => toTitle()} /></div>;
   }
   const screen = screenOf(state);
