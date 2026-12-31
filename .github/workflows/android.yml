@@ -55,10 +55,13 @@ jobs:
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          # every full app's code is above every demo app's, so the full game always installs over the demo (and keeps its
-          # save), and a demo can never install over the full game
-          ANDROID_VERSION_CODE: ${{ inputs.demo && github.run_number || github.run_number + 100000 }}
+          DEMO: ${{ inputs.demo }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
+          # every full app's code is above every demo app's, so the full game always installs over the demo (and keeps its
+          # save), and a demo can never install over the full game (workflow expressions cannot add, so the shell does)
+          if [ "$DEMO" = "true" ]; then export ANDROID_VERSION_CODE=$RUN_NUMBER; else export ANDROID_VERSION_CODE=$((RUN_NUMBER + 100000)); fi
+          echo "versionCode $ANDROID_VERSION_CODE"
           chmod +x gradlew
           if [ -n "$ANDROID_KEYSTORE_FILE" ]; then
             ./gradlew --no-daemon assembleRelease
