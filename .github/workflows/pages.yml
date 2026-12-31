@@ -36,7 +36,9 @@ jobs:
       - run: npm run lint:style
       - run: npm run build:pwa:demo
       # never publish the full game here: the bundle must be the demo's
-      - run: grep -rq "The free demo: the first years of each start" dist/assets/ || (echo "not a demo build: refusing to publish the full game" && exit 1)
+      # a block, not one line: the colon in the message made the whole file unreadable to GitHub from 2026-11-21 to 12-31
+      - run: |
+          grep -rq "The free demo: the first years of each start" dist/assets/ || { echo "not a demo build, refusing to publish the full game"; exit 1; }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
